@@ -5,10 +5,10 @@ FROM mcr.microsoft.com/playwright:v1.40.0-focal
 WORKDIR /app
 
 # Copy package files
-COPY package.json package-lock.json* ./
+COPY package.json ./
 
 # Install dependencies
-RUN npm ci
+RUN npm install
 
 # Install Playwright browsers
 RUN npx playwright install --with-deps

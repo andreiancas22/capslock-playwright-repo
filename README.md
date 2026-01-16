@@ -23,6 +23,9 @@ npx playwright install
 
 ```
 capslock/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml  # GitHub Actions CI/CD workflow
 ├── tests/              # Test files (5 test scenarios)
 ├── helpers/            # Reusable helper functions for form interactions, network monitoring, page interactions, and video controls
 ├── test-data/          # Test data constants and XPath selectors
@@ -69,38 +72,36 @@ npx playwright test --project=webkit
 Docker ensures consistent test execution across different operating systems, eliminating visual differences in screenshots.
 
 ### Prerequisites
-- Docker installed on your system
-- Docker Compose (optional, for easier usage)
+- Docker and Docker Compose installed on your system
 
-### Using Docker Compose (Recommended):
+### Run tests in Docker:
+Use the npm scripts from `package.json`:
 ```bash
-# Build and run tests
-docker-compose up --build
-
-# Run tests without rebuilding
-docker-compose up
-
-# Run tests in the background
-docker-compose up -d
+npm run test:docker
 ```
 
-### Using Docker directly:
+For a clean run (removes orphaned containers):
 ```bash
-# Build the Docker image
-docker build -t capslock-playwright-tests .
-
-# Run tests
-docker run --rm -v $(pwd)/test-results:/app/test-results -v $(pwd)/playwright-report:/app/playwright-report capslock-playwright-tests
-
-# Run tests for a specific browser
-docker run --rm -v $(pwd)/test-results:/app/test-results -v $(pwd)/playwright-report:/app/playwright-report capslock-playwright-tests npx playwright test --project=chromium
+npm run test:docker:clean
 ```
 
-### View test results:
-After running tests in Docker, test results and reports are saved to your local `test-results/` and `playwright-report/` directories. View the HTML report:
+Test results and reports are saved to your local `test-results/` and `playwright-report/` directories. View the HTML report:
 ```bash
 npx playwright show-report
 ```
+
+> **Note:** This is v2 of the repository. Some tests may fail when running in Docker (e.g., performance audit test with `playwright-lighthouse` ES Module compatibility, responsive view tests missing Linux snapshots, secure data test payload validation). These issues were not addressed due to time constraints but are documented for future improvements.
+
+## GitHub Actions CI/CD
+
+Tests run automatically on every push and pull request using GitHub Actions. The workflow runs tests in parallel across all three browsers (Chromium, Firefox, WebKit) and uploads test reports as artifacts.
+
+### View test results:
+- Go to the **Actions** tab in your GitHub repository
+- Click on the workflow run to see test results
+- Download artifacts to view detailed HTML reports and screenshots
+
+The workflow file is located at `.github/workflows/playwright.yml`.
 
 ## Cross-Browser Testing
 
@@ -435,13 +436,11 @@ Add Docker environment configuration to ensure consistent test execution across 
 
 > **Note:** Currently, visual regression tests (screenshots) are generated on macOS. Users running visual tests on different operating systems (Windows, Linux) may encounter visual differences in screenshots due to OS-specific font rendering, browser behavior, and display settings. This is why Docker environment is recommended for consistent results across all platforms.
 
-### GitHub Actions CI/CD
+### GitHub Actions CI/CD ✅
 
-Set up automated test execution using GitHub Actions to run tests on every push and pull request for early bug detection.
+Automated test execution using GitHub Actions runs tests on every push and pull request for early bug detection.
 
-**Benefits:** Automated test execution on every commit and PR with parallel cross-browser testing and test results visible directly in GitHub PRs.
-
-**Implementation:** Create `.github/workflows/playwright.yml` workflow file with matrix strategy for cross-browser testing (Chromium, Firefox, WebKit) and configure artifact upload for test reports and screenshots.
+**Status:** Implemented - See `.github/workflows/playwright.yml` for the workflow configuration. Tests run in parallel across Chromium, Firefox, and WebKit with test reports uploaded as artifacts.
 
 ### Flaky Test Detection & Reporting
 

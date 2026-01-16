@@ -7,8 +7,8 @@
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
-    "test:docker": "docker-compose up --build",
-    "test:docker:clean": "docker-compose up --build --remove-orphans"
+    "test:docker": "docker-compose up --build --abort-on-container-exit",
+    "test:docker:clean": "docker-compose up --build --remove-orphans --abort-on-container-exit"
   },
   "keywords": [],
   "author": "",
