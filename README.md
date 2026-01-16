@@ -96,12 +96,16 @@ npx playwright show-report
 
 Tests run automatically on every push and pull request using GitHub Actions. The workflow runs tests in parallel across all three browsers (Chromium, Firefox, WebKit) and uploads test reports as artifacts.
 
+**Workflow:** [View GitHub Actions workflow](https://github.com/andreiancas22/capslock-playwright-repo/actions/workflows/playwright.yml)
+
 ### View test results:
 - Go to the **Actions** tab in your GitHub repository
 - Click on the workflow run to see test results
 - Download artifacts to view detailed HTML reports and screenshots
 
 The workflow file is located at `.github/workflows/playwright.yml`.
+
+> **Note:** GitHub Actions tests may fail due to OS configuration differences (Linux vs macOS). Refining the workflow configuration for consistent cross-OS execution is planned for v2, but was not implemented in this version to avoid overcomplicating the setup.
 
 ## Cross-Browser Testing
 
