@@ -6,7 +6,9 @@
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "test:docker": "docker-compose up --build",
+    "test:docker:clean": "docker-compose up --build --remove-orphans"
   },
   "keywords": [],
   "author": "",
